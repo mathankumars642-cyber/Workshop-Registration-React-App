@@ -2,26 +2,23 @@ import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
-  // State for storing the list of workshop attendees
   const [participants, setParticipants] = useState(() => {
     const saved = localStorage.getItem('workshop_attendees')
     return saved ? JSON.parse(saved) : []
   })
 
-  // Form input fields state
+  
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [workshop, setWorkshop] = useState('')
 
-  // State for managing status messages
+
   const [message, setMessage] = useState({ text: '', type: '' })
 
-  // Sync state changes with localStorage whenever participants list updates
   useEffect(() => {
     localStorage.setItem('workshop_attendees', JSON.stringify(participants))
   }, [participants])
 
-  // Clear confirmation/error messages automatically after 4 seconds
   useEffect(() => {
     if (message.text) {
       const timer = setTimeout(() => {
@@ -31,7 +28,6 @@ function App() {
     }
   }, [message])
 
-  // Function to register a new user
   const handleRegister = (e) => {
     e.preventDefault()
 
@@ -43,7 +39,6 @@ function App() {
       return
     }
 
-    // Check for duplicate registrations
     const isDuplicate = participants.some(
       (p) => p.email === cleanEmail && p.workshop === workshop
     )
@@ -57,7 +52,7 @@ function App() {
     }
 
     const newRegistration = {
-      id: Date.now(), // Unique ID using timestamp
+      id: Date.now(),
       name: cleanName,
       email: cleanEmail,
       workshop: workshop,
@@ -70,15 +65,13 @@ function App() {
       type: 'success',
     })
 
-    // Clear form inputs
+    
     setFullName('')
     setEmail('')
     setWorkshop('')
   }
 
-  // Function to delete a user registration
   const handleDelete = (id, name) => {
-    // Beginner-friendly browser native confirmation window
     const dynamicConfirm = window.confirm(`Are you sure you want to remove ${name} from the workshop?`)
     
     if (dynamicConfirm) {
@@ -87,7 +80,7 @@ function App() {
       
       setMessage({
         text: `Registration for ${name} has been successfully removed.`,
-        type: 'error', // Styled as red banner notice
+        type: 'error',
       })
     }
   }
